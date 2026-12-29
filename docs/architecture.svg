@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="300" viewBox="0 0 1100 300">
+  <rect width="1100" height="300" fill="#f7f9fc"/>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#315b8f"/></marker></defs>
+  <g font-family="Arial, sans-serif" font-size="17" fill="#17202a" text-anchor="middle">
+    <rect x="25" y="95" width="165" height="95" rx="14" fill="#ffffff" stroke="#315b8f" stroke-width="2"/>
+    <text x="107" y="132">Motor sensors</text><text x="107" y="158" font-size="14">vibration · temp · current</text>
+    <rect x="235" y="95" width="165" height="95" rx="14" fill="#ffffff" stroke="#315b8f" stroke-width="2"/>
+    <text x="317" y="132">30-min windows</text><text x="317" y="158" font-size="14">means · slopes · spread</text>
+    <rect x="445" y="95" width="165" height="95" rx="14" fill="#ffffff" stroke="#315b8f" stroke-width="2"/>
+    <text x="527" y="132">Logistic model</text><text x="527" y="158" font-size="14">failure risk in 45 min</text>
+    <rect x="655" y="95" width="165" height="95" rx="14" fill="#ffffff" stroke="#315b8f" stroke-width="2"/>
+    <text x="737" y="132">Ticket + evidence</text><text x="737" y="158" font-size="14">severity · cost · signals</text>
+    <rect x="865" y="95" width="200" height="95" rx="14" fill="#fff4d6" stroke="#9a6a00" stroke-width="2"/>
+    <text x="965" y="132">Approval gate</text><text x="965" y="158" font-size="14">auto &lt; EUR 5,000 · else human</text>
+    <g stroke="#315b8f" stroke-width="3" marker-end="url(#arrow)">
+      <line x1="193" y1="142" x2="230" y2="142"/><line x1="403" y1="142" x2="440" y2="142"/>
+      <line x1="613" y1="142" x2="650" y2="142"/><line x1="823" y1="142" x2="860" y2="142"/>
+    </g>
+    <text x="550" y="45" font-size="24" font-weight="bold">Predictive Maintenance MLOps Demo</text>
+    <text x="550" y="250" font-size="15">Implemented locally · Kafka, Kubernetes and drift monitoring are production roadmap items</text>
+  </g>
+</svg>
