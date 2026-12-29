@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Predictive Maintenance — evaluation report</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:960px;margin:40px auto;padding:0 20px;color:#17202a}
+table{border-collapse:collapse;width:100%}td{border:1px solid #d5dbe1;padding:8px}
+.card{border:1px solid #d5dbe1;border-radius:12px;padding:16px;margin:16px 0}
+pre{background:#f4f6f8;padding:12px;overflow:auto}.note{background:#fff4d6;padding:12px;border-radius:8px}
+</style></head><body>
+<h1>Predictive Maintenance — evaluation report</h1>
+<p class="note">Synthetic-data demo. Metrics describe the generated test split only,
+split by motor to reduce leakage. They are not field performance.</p>
+<h2>Held-out test metrics</h2><table><tr><td>examples</td><td>324</td></tr><tr><td>motors</td><td>27</td></tr><tr><td>positive_rate</td><td>0.1235</td></tr><tr><td>accuracy</td><td>0.9321</td></tr><tr><td>precision</td><td>0.6667</td></tr><tr><td>recall</td><td>0.9</td></tr><tr><td>f1</td><td>0.766</td></tr><tr><td>roc_auc</td><td>0.9732</td></tr><tr><td>threshold</td><td>0.5</td></tr></table>
+<p><strong>Confusion matrix:</strong> TP 36 · FP 18 ·
+TN 266 · FN 4</p>
+<h2>Sample maintenance tickets</h2><section class='card'><h3>motor-002 — risk 92</h3><p><strong>Severity:</strong> high<br><strong>Action:</strong> Inspect bearing within 24 hours and plan replacement in the next stop window<br><strong>Estimate:</strong> EUR 6,400<br><strong>Approval:</strong> human approval required</p><pre>{
+  &quot;window_readings&quot;: 30,
+  &quot;latest&quot;: {
+    &quot;vibration_mm_s&quot;: 4.531,
+    &quot;temperature_c&quot;: 69.58,
+    &quot;current_a&quot;: 9.977
+  },
+  &quot;top_model_signals&quot;: [
+    {
+      &quot;feature&quot;: &quot;vibration_slope_per_hour&quot;,
+      &quot;value&quot;: 3.356
+    },
+    {
+      &quot;feature&quot;: &quot;vibration_std&quot;,
+      &quot;value&quot;: 0.509
+    },
+    {
+      &quot;feature&quot;: &quot;temperature_slope_per_hour&quot;,
+      &quot;value&quot;: 19.411
+    }
+  ]
+}</pre></section><section class='card'><h3>motor-004 — risk 98</h3><p><strong>Severity:</strong> high<br><strong>Action:</strong> Inspect bearing within 24 hours and plan replacement in the next stop window<br><strong>Estimate:</strong> EUR 6,400<br><strong>Approval:</strong> human approval required</p><pre>{
+  &quot;window_readings&quot;: 30,
+  &quot;latest&quot;: {
+    &quot;vibration_mm_s&quot;: 5.428,
+    &quot;temperature_c&quot;: 70.57,
+    &quot;current_a&quot;: 10.83
+  },
+  &quot;top_model_signals&quot;: [
+    {
+      &quot;feature&quot;: &quot;vibration_slope_per_hour&quot;,
+      &quot;value&quot;: 4.116
+    },
+    {
+      &quot;feature&quot;: &quot;vibration_std&quot;,
+      &quot;value&quot;: 0.61
+    },
+    {
+      &quot;feature&quot;: &quot;temperature_slope_per_hour&quot;,
+      &quot;value&quot;: 21.79
+    }
+  ]
+}</pre></section><section class='card'><h3>motor-008 — risk 99</h3><p><strong>Severity:</strong> high<br><strong>Action:</strong> Inspect bearing within 24 hours and plan replacement in the next stop window<br><strong>Estimate:</strong> EUR 6,400<br><strong>Approval:</strong> human approval required</p><pre>{
+  &quot;window_readings&quot;: 30,
+  &quot;latest&quot;: {
+    &quot;vibration_mm_s&quot;: 5.836,
+    &quot;temperature_c&quot;: 79.53,
+    &quot;current_a&quot;: 10.66
+  },
+  &quot;top_model_signals&quot;: [
+    {
+      &quot;feature&quot;: &quot;vibration_slope_per_hour&quot;,
+      &quot;value&quot;: 4.325
+    },
+    {
+      &quot;feature&quot;: &quot;vibration_std&quot;,
+      &quot;value&quot;: 0.633
+    },
+    {
+      &quot;feature&quot;: &quot;temperature_slope_per_hour&quot;,
+      &quot;value&quot;: 25.853
+    }
+  ]
+}</pre></section><section class='card'><h3>motor-018 — risk 67</h3><p><strong>Severity:</strong> medium<br><strong>Action:</strong> Schedule bearing inspection within 7 days<br><strong>Estimate:</strong> EUR 950<br><strong>Approval:</strong> auto-approved</p><pre>{
+  &quot;window_readings&quot;: 30,
+  &quot;latest&quot;: {
+    &quot;vibration_mm_s&quot;: 3.769,
+    &quot;temperature_c&quot;: 68.62,
+    &quot;current_a&quot;: 9.816
+  },
+  &quot;top_model_signals&quot;: [
+    {
+      &quot;feature&quot;: &quot;vibration_slope_per_hour&quot;,
+      &quot;value&quot;: 2.545
+    },
+    {
+      &quot;feature&quot;: &quot;vibration_std&quot;,
+      &quot;value&quot;: 0.42
+    },
+    {
+      &quot;feature&quot;: &quot;temperature_slope_per_hour&quot;,
+      &quot;value&quot;: 14.706
+    }
+  ]
+}</pre></section><section class='card'><h3>motor-020 — risk 98</h3><p><strong>Severity:</strong> high<br><strong>Action:</strong> Inspect bearing within 24 hours and plan replacement in the next stop window<br><strong>Estimate:</strong> EUR 6,400<br><strong>Approval:</strong> human approval required</p><pre>{
+  &quot;window_readings&quot;: 30,
+  &quot;latest&quot;: {
+    &quot;vibration_mm_s&quot;: 4.817,
+    &quot;temperature_c&quot;: 68.75,
+    &quot;current_a&quot;: 10.846
+  },
+  &quot;top_model_signals&quot;: [
+    {
+      &quot;feature&quot;: &quot;vibration_slope_per_hour&quot;,
+      &quot;value&quot;: 3.864
+    },
+    {
+      &quot;feature&quot;: &quot;vibration_std&quot;,
+      &quot;value&quot;: 0.576
+    },
+    {
+      &quot;feature&quot;: &quot;temperature_slope_per_hour&quot;,
+      &quot;value&quot;: 22.716
+    }
+  ]
+}</pre></section>
+</body></html>
