@@ -3,17 +3,54 @@
 <title>Predictive Maintenance — evaluation report</title>
 <style>
 body{font-family:system-ui,sans-serif;max-width:960px;margin:40px auto;padding:0 20px;color:#17202a}
-table{border-collapse:collapse;width:100%}td{border:1px solid #d5dbe1;padding:8px}
+table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #d5dbe1;padding:8px;text-align:left}
 .card{border:1px solid #d5dbe1;border-radius:12px;padding:16px;margin:16px 0}
 pre{background:#f4f6f8;padding:12px;overflow:auto}.note{background:#fff4d6;padding:12px;border-radius:8px}
 </style></head><body>
 <h1>Predictive Maintenance — evaluation report</h1>
 <p class="note">Synthetic-data demo. Metrics describe the generated test split only,
 split by motor to reduce leakage. They are not field performance.</p>
-<h2>Held-out test metrics</h2><table><tr><td>examples</td><td>324</td></tr><tr><td>motors</td><td>27</td></tr><tr><td>positive_rate</td><td>0.1235</td></tr><tr><td>accuracy</td><td>0.9321</td></tr><tr><td>precision</td><td>0.6667</td></tr><tr><td>recall</td><td>0.9</td></tr><tr><td>f1</td><td>0.766</td></tr><tr><td>roc_auc</td><td>0.9732</td></tr><tr><td>threshold</td><td>0.5</td></tr></table>
-<p><strong>Confusion matrix:</strong> TP 36 · FP 18 ·
-TN 266 · FN 4</p>
-<h2>Sample maintenance tickets</h2><section class='card'><h3>motor-002 — risk 92</h3><p><strong>Severity:</strong> high<br><strong>Action:</strong> Inspect bearing within 24 hours and plan replacement in the next stop window<br><strong>Estimate:</strong> EUR 6,400<br><strong>Approval:</strong> human approval required</p><pre>{
+<h2>Held-out test metrics (selected model, cost-tuned threshold)</h2><table><tr><th>Metric</th><th>Value</th></tr><tr><td>examples</td><td>324</td></tr><tr><td>motors</td><td>27</td></tr><tr><td>positive_rate</td><td>0.1235</td></tr><tr><td>accuracy</td><td>0.9321</td></tr><tr><td>precision</td><td>0.6552</td></tr><tr><td>recall</td><td>0.95</td></tr><tr><td>specificity</td><td>0.9296</td></tr><tr><td>f1</td><td>0.7755</td></tr><tr><td>roc_auc</td><td>0.9732</td></tr><tr><td>brier_score</td><td>0.0454</td></tr><tr><td>log_loss</td><td>0.1432</td></tr><tr><td>threshold</td><td>0.17</td></tr></table><p><strong>Confusion matrix:</strong> TP 38 · FP 20 · TN 264 · FN 2</p><h2>Model comparison (grouped 5-fold out-of-fold, training split)</h2><table><tr><th>Model</th><th>ROC AUC</th><th>Precision</th><th>Recall</th><th>F1</th><th>Brier</th><th>Threshold</th><th>Expected cost</th></tr><tr><td>logistic_regression (selected)</td><td>0.9757</td><td>0.6602</td><td>1.0</td><td>0.7953</td><td>0.0364</td><td>0.17</td><td>EUR 97,850</td></tr><tr><td>bagged_trees_random_forest_style</td><td>0.9885</td><td>0.6538</td><td>1.0</td><td>0.7907</td><td>0.0248</td><td>0.17</td><td>EUR 98,800</td></tr><tr><td>gradient_boosting_stumps</td><td>0.9852</td><td>0.6476</td><td>1.0</td><td>0.7861</td><td>0.0299</td><td>0.04</td><td>EUR 99,750</td></tr></table><p>Selection: lowest OOF expected cost at cost-tuned threshold; ties by F1 then Brier score. Chosen threshold 0.17 under the illustrative cost matrix in artifacts/metrics.json.</p><h2>Calibration (held-out test, Platt fitted on OOF)</h2><p>ECE 0.035 · max bin error 0.3559 · Brier 0.0454 · mean predicted 0.1223 vs observed 0.1235</p><table><tr><th>Bin</th><th>Count</th><th>Mean predicted</th><th>Observed rate</th><th>Gap</th></tr><tr><td>0.0-0.1</td><td>264</td><td>0.0109</td><td>0.0076</td><td>0.0033</td></tr><tr><td>0.1-0.2</td><td>4</td><td>0.1593</td><td>0.25</td><td>0.0907</td></tr><tr><td>0.2-0.3</td><td>5</td><td>0.2507</td><td>0.4</td><td>0.1493</td></tr><tr><td>0.3-0.4</td><td>5</td><td>0.3506</td><td>0.4</td><td>0.0494</td></tr><tr><td>0.4-0.5</td><td>7</td><td>0.4555</td><td>0.7143</td><td>0.2588</td></tr><tr><td>0.5-0.6</td><td>7</td><td>0.5536</td><td>0.4286</td><td>0.125</td></tr><tr><td>0.6-0.7</td><td>8</td><td>0.6636</td><td>1.0</td><td>0.3364</td></tr><tr><td>0.7-0.8</td><td>5</td><td>0.7559</td><td>0.4</td><td>0.3559</td></tr><tr><td>0.8-0.9</td><td>10</td><td>0.8559</td><td>0.7</td><td>0.1559</td></tr><tr><td>0.9-1.0</td><td>9</td><td>0.9316</td><td>0.8889</td><td>0.0427</td></tr></table><h2>Feature importance</h2><table><tr><th>Feature</th><th>Importance</th><th>Permutation AUC drop</th></tr><tr><td>vibration_slope_per_hour</td><td>0.2992</td><td>0.022</td></tr><tr><td>vibration_std</td><td>0.2413</td><td>0.0079</td></tr><tr><td>temperature_slope_per_hour</td><td>0.1788</td><td>0.0064</td></tr><tr><td>current_slope_per_hour</td><td>0.0917</td><td>0.0001</td></tr><tr><td>vibration_mean</td><td>0.089</td><td>0.0036</td></tr><tr><td>vibration_temperature_ratio</td><td>0.0587</td><td>-0.0011</td></tr><tr><td>temperature_mean</td><td>0.018</td><td>0.0005</td></tr><tr><td>vibration_max</td><td>0.0118</td><td>0.0002</td></tr><tr><td>current_mean</td><td>0.0116</td><td>0.0</td></tr></table><h2>Drift (PSI / KS vs training reference)</h2><p>Held-out window: <strong>significant</strong> · simulated shifted live window: <strong>significant</strong> (simulation to exercise the monitors, not observed drift)</p><table><tr><th>Feature</th><th>PSI (shifted)</th><th>KS (shifted)</th><th>Alert</th></tr><tr><td>vibration_mean</td><td>5.2294</td><td>0.7668</td><td>significant</td></tr><tr><td>vibration_std</td><td>0.0393</td><td>0.0476</td><td>stable</td></tr><tr><td>vibration_max</td><td>6.1394</td><td>0.7866</td><td>significant</td></tr><tr><td>vibration_slope_per_hour</td><td>0.0404</td><td>0.0617</td><td>stable</td></tr><tr><td>temperature_mean</td><td>5.8608</td><td>0.7394</td><td>significant</td></tr><tr><td>temperature_slope_per_hour</td><td>0.0324</td><td>0.0595</td><td>stable</td></tr><tr><td>current_mean</td><td>3.7747</td><td>0.5229</td><td>significant</td></tr><tr><td>current_slope_per_hour</td><td>0.0465</td><td>0.0675</td><td>stable</td></tr><tr><td>vibration_temperature_ratio</td><td>0.2554</td><td>0.1715</td><td>significant</td></tr><tr><td>predicted_probability</td><td>0.7551</td><td>0.3347</td><td>significant</td></tr></table><h2>Data quality</h2><pre>{
+  &quot;train_examples&quot;: {
+    &quot;status&quot;: &quot;pass&quot;,
+    &quot;examples_checked&quot;: 756,
+    &quot;features&quot;: [
+      &quot;vibration_mean&quot;,
+      &quot;vibration_std&quot;,
+      &quot;vibration_max&quot;,
+      &quot;vibration_slope_per_hour&quot;,
+      &quot;temperature_mean&quot;,
+      &quot;temperature_slope_per_hour&quot;,
+      &quot;current_mean&quot;,
+      &quot;current_slope_per_hour&quot;,
+      &quot;vibration_temperature_ratio&quot;
+    ],
+    &quot;issues&quot;: []
+  },
+  &quot;test_examples&quot;: {
+    &quot;status&quot;: &quot;pass&quot;,
+    &quot;examples_checked&quot;: 324,
+    &quot;features&quot;: [
+      &quot;vibration_mean&quot;,
+      &quot;vibration_std&quot;,
+      &quot;vibration_max&quot;,
+      &quot;vibration_slope_per_hour&quot;,
+      &quot;temperature_mean&quot;,
+      &quot;temperature_slope_per_hour&quot;,
+      &quot;current_mean&quot;,
+      &quot;current_slope_per_hour&quot;,
+      &quot;vibration_temperature_ratio&quot;
+    ],
+    &quot;issues&quot;: []
+  },
+  &quot;fleet_reading_windows&quot;: {
+    &quot;motors_checked&quot;: 90,
+    &quot;pass&quot;: 90,
+    &quot;warn&quot;: 0,
+    &quot;fail&quot;: 0
+  }
+}</pre>
+<h2>Sample maintenance tickets</h2><section class='card'><h3>motor-002 — risk 71</h3><p><strong>Severity:</strong> high<br><strong>Action:</strong> Inspect bearing within 24 hours and plan replacement in the next stop window<br><strong>Estimate:</strong> EUR 6,400<br><strong>Approval:</strong> human approval required</p><pre>{
   &quot;window_readings&quot;: 30,
   &quot;latest&quot;: {
     &quot;vibration_mm_s&quot;: 4.531,
@@ -23,18 +60,33 @@ TN 266 · FN 4</p>
   &quot;top_model_signals&quot;: [
     {
       &quot;feature&quot;: &quot;vibration_slope_per_hour&quot;,
-      &quot;value&quot;: 3.356
+      &quot;value&quot;: 3.356,
+      &quot;training_mean&quot;: 0.502,
+      &quot;standardized_deviation&quot;: 2.472,
+      &quot;contribution&quot;: 2.2596,
+      &quot;direction&quot;: &quot;increases_risk&quot;,
+      &quot;method&quot;: &quot;exact_log_odds_contribution&quot;
     },
     {
       &quot;feature&quot;: &quot;vibration_std&quot;,
-      &quot;value&quot;: 0.509
+      &quot;value&quot;: 0.509,
+      &quot;training_mean&quot;: 0.207,
+      &quot;standardized_deviation&quot;: 2.477,
+      &quot;contribution&quot;: 1.8257,
+      &quot;direction&quot;: &quot;increases_risk&quot;,
+      &quot;method&quot;: &quot;exact_log_odds_contribution&quot;
     },
     {
       &quot;feature&quot;: &quot;temperature_slope_per_hour&quot;,
-      &quot;value&quot;: 19.411
+      &quot;value&quot;: 19.411,
+      &quot;training_mean&quot;: 2.925,
+      &quot;standardized_deviation&quot;: 2.577,
+      &quot;contribution&quot;: 1.4076,
+      &quot;direction&quot;: &quot;increases_risk&quot;,
+      &quot;method&quot;: &quot;exact_log_odds_contribution&quot;
     }
   ]
-}</pre></section><section class='card'><h3>motor-004 — risk 98</h3><p><strong>Severity:</strong> high<br><strong>Action:</strong> Inspect bearing within 24 hours and plan replacement in the next stop window<br><strong>Estimate:</strong> EUR 6,400<br><strong>Approval:</strong> human approval required</p><pre>{
+}</pre></section><section class='card'><h3>motor-004 — risk 90</h3><p><strong>Severity:</strong> high<br><strong>Action:</strong> Inspect bearing within 24 hours and plan replacement in the next stop window<br><strong>Estimate:</strong> EUR 6,400<br><strong>Approval:</strong> human approval required</p><pre>{
   &quot;window_readings&quot;: 30,
   &quot;latest&quot;: {
     &quot;vibration_mm_s&quot;: 5.428,
@@ -44,18 +96,33 @@ TN 266 · FN 4</p>
   &quot;top_model_signals&quot;: [
     {
       &quot;feature&quot;: &quot;vibration_slope_per_hour&quot;,
-      &quot;value&quot;: 4.116
+      &quot;value&quot;: 4.116,
+      &quot;training_mean&quot;: 0.502,
+      &quot;standardized_deviation&quot;: 3.13,
+      &quot;contribution&quot;: 2.8615,
+      &quot;direction&quot;: &quot;increases_risk&quot;,
+      &quot;method&quot;: &quot;exact_log_odds_contribution&quot;
     },
     {
       &quot;feature&quot;: &quot;vibration_std&quot;,
-      &quot;value&quot;: 0.61
+      &quot;value&quot;: 0.61,
+      &quot;training_mean&quot;: 0.207,
+      &quot;standardized_deviation&quot;: 3.3,
+      &quot;contribution&quot;: 2.4331,
+      &quot;direction&quot;: &quot;increases_risk&quot;,
+      &quot;method&quot;: &quot;exact_log_odds_contribution&quot;
     },
     {
       &quot;feature&quot;: &quot;temperature_slope_per_hour&quot;,
-      &quot;value&quot;: 21.79
+      &quot;value&quot;: 21.79,
+      &quot;training_mean&quot;: 2.925,
+      &quot;standardized_deviation&quot;: 2.949,
+      &quot;contribution&quot;: 1.6108,
+      &quot;direction&quot;: &quot;increases_risk&quot;,
+      &quot;method&quot;: &quot;exact_log_odds_contribution&quot;
     }
   ]
-}</pre></section><section class='card'><h3>motor-008 — risk 99</h3><p><strong>Severity:</strong> high<br><strong>Action:</strong> Inspect bearing within 24 hours and plan replacement in the next stop window<br><strong>Estimate:</strong> EUR 6,400<br><strong>Approval:</strong> human approval required</p><pre>{
+}</pre></section><section class='card'><h3>motor-008 — risk 94</h3><p><strong>Severity:</strong> high<br><strong>Action:</strong> Inspect bearing within 24 hours and plan replacement in the next stop window<br><strong>Estimate:</strong> EUR 6,400<br><strong>Approval:</strong> human approval required</p><pre>{
   &quot;window_readings&quot;: 30,
   &quot;latest&quot;: {
     &quot;vibration_mm_s&quot;: 5.836,
@@ -65,39 +132,33 @@ TN 266 · FN 4</p>
   &quot;top_model_signals&quot;: [
     {
       &quot;feature&quot;: &quot;vibration_slope_per_hour&quot;,
-      &quot;value&quot;: 4.325
+      &quot;value&quot;: 4.325,
+      &quot;training_mean&quot;: 0.502,
+      &quot;standardized_deviation&quot;: 3.311,
+      &quot;contribution&quot;: 3.0263,
+      &quot;direction&quot;: &quot;increases_risk&quot;,
+      &quot;method&quot;: &quot;exact_log_odds_contribution&quot;
     },
     {
       &quot;feature&quot;: &quot;vibration_std&quot;,
-      &quot;value&quot;: 0.633
+      &quot;value&quot;: 0.633,
+      &quot;training_mean&quot;: 0.207,
+      &quot;standardized_deviation&quot;: 3.489,
+      &quot;contribution&quot;: 2.572,
+      &quot;direction&quot;: &quot;increases_risk&quot;,
+      &quot;method&quot;: &quot;exact_log_odds_contribution&quot;
     },
     {
       &quot;feature&quot;: &quot;temperature_slope_per_hour&quot;,
-      &quot;value&quot;: 25.853
+      &quot;value&quot;: 25.853,
+      &quot;training_mean&quot;: 2.925,
+      &quot;standardized_deviation&quot;: 3.584,
+      &quot;contribution&quot;: 1.9577,
+      &quot;direction&quot;: &quot;increases_risk&quot;,
+      &quot;method&quot;: &quot;exact_log_odds_contribution&quot;
     }
   ]
-}</pre></section><section class='card'><h3>motor-018 — risk 67</h3><p><strong>Severity:</strong> medium<br><strong>Action:</strong> Schedule bearing inspection within 7 days<br><strong>Estimate:</strong> EUR 950<br><strong>Approval:</strong> auto-approved</p><pre>{
-  &quot;window_readings&quot;: 30,
-  &quot;latest&quot;: {
-    &quot;vibration_mm_s&quot;: 3.769,
-    &quot;temperature_c&quot;: 68.62,
-    &quot;current_a&quot;: 9.816
-  },
-  &quot;top_model_signals&quot;: [
-    {
-      &quot;feature&quot;: &quot;vibration_slope_per_hour&quot;,
-      &quot;value&quot;: 2.545
-    },
-    {
-      &quot;feature&quot;: &quot;vibration_std&quot;,
-      &quot;value&quot;: 0.42
-    },
-    {
-      &quot;feature&quot;: &quot;temperature_slope_per_hour&quot;,
-      &quot;value&quot;: 14.706
-    }
-  ]
-}</pre></section><section class='card'><h3>motor-020 — risk 98</h3><p><strong>Severity:</strong> high<br><strong>Action:</strong> Inspect bearing within 24 hours and plan replacement in the next stop window<br><strong>Estimate:</strong> EUR 6,400<br><strong>Approval:</strong> human approval required</p><pre>{
+}</pre></section><section class='card'><h3>motor-020 — risk 90</h3><p><strong>Severity:</strong> high<br><strong>Action:</strong> Inspect bearing within 24 hours and plan replacement in the next stop window<br><strong>Estimate:</strong> EUR 6,400<br><strong>Approval:</strong> human approval required</p><pre>{
   &quot;window_readings&quot;: 30,
   &quot;latest&quot;: {
     &quot;vibration_mm_s&quot;: 4.817,
@@ -107,15 +168,30 @@ TN 266 · FN 4</p>
   &quot;top_model_signals&quot;: [
     {
       &quot;feature&quot;: &quot;vibration_slope_per_hour&quot;,
-      &quot;value&quot;: 3.864
+      &quot;value&quot;: 3.864,
+      &quot;training_mean&quot;: 0.502,
+      &quot;standardized_deviation&quot;: 2.912,
+      &quot;contribution&quot;: 2.6617,
+      &quot;direction&quot;: &quot;increases_risk&quot;,
+      &quot;method&quot;: &quot;exact_log_odds_contribution&quot;
     },
     {
       &quot;feature&quot;: &quot;vibration_std&quot;,
-      &quot;value&quot;: 0.576
+      &quot;value&quot;: 0.576,
+      &quot;training_mean&quot;: 0.207,
+      &quot;standardized_deviation&quot;: 3.02,
+      &quot;contribution&quot;: 2.2262,
+      &quot;direction&quot;: &quot;increases_risk&quot;,
+      &quot;method&quot;: &quot;exact_log_odds_contribution&quot;
     },
     {
       &quot;feature&quot;: &quot;temperature_slope_per_hour&quot;,
-      &quot;value&quot;: 22.716
+      &quot;value&quot;: 22.716,
+      &quot;training_mean&quot;: 2.925,
+      &quot;standardized_deviation&quot;: 3.093,
+      &quot;contribution&quot;: 1.6898,
+      &quot;direction&quot;: &quot;increases_risk&quot;,
+      &quot;method&quot;: &quot;exact_log_odds_contribution&quot;
     }
   ]
 }</pre></section>

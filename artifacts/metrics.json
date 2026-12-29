@@ -1,39 +1,1516 @@
 {
   "dataset": "reproducible synthetic conveyor-motor fleet",
+  "data_honesty": "Synthetic data only; metrics describe the generated held-out split, not real-world equipment performance.",
   "seed": 42,
   "split": "by motor (no motor appears in both train and test)",
+  "selected_model": "logistic_regression",
+  "serving_model_type": "platt_calibrated_logistic_regression",
+  "model_version": "2.0.0",
   "train": {
     "examples": 756,
     "motors": 63,
     "positive_rate": 0.0899,
-    "accuracy": 0.959,
-    "precision": 0.6947,
-    "recall": 0.9706,
-    "f1": 0.8098,
+    "accuracy": 0.955,
+    "precision": 0.6667,
+    "recall": 1.0,
+    "specificity": 0.9506,
+    "f1": 0.8,
     "roc_auc": 0.9798,
+    "brier_score": 0.0323,
+    "log_loss": 0.1015,
     "confusion_matrix": {
-      "tp": 66,
-      "fp": 29,
-      "tn": 659,
-      "fn": 2
+      "tp": 68,
+      "fp": 34,
+      "tn": 654,
+      "fn": 0
     },
-    "threshold": 0.5
+    "threshold": 0.17
   },
   "test": {
     "examples": 324,
     "motors": 27,
     "positive_rate": 0.1235,
     "accuracy": 0.9321,
-    "precision": 0.6667,
-    "recall": 0.9,
-    "f1": 0.766,
+    "precision": 0.6552,
+    "recall": 0.95,
+    "specificity": 0.9296,
+    "f1": 0.7755,
     "roc_auc": 0.9732,
+    "brier_score": 0.0454,
+    "log_loss": 0.1432,
     "confusion_matrix": {
-      "tp": 36,
-      "fp": 18,
-      "tn": 266,
-      "fn": 4
+      "tp": 38,
+      "fp": 20,
+      "tn": 264,
+      "fn": 2
+    },
+    "threshold": 0.17
+  },
+  "test_at_0_5": {
+    "examples": 324,
+    "motors": 27,
+    "positive_rate": 0.1235,
+    "accuracy": 0.929,
+    "precision": 0.7179,
+    "recall": 0.7,
+    "specificity": 0.9613,
+    "f1": 0.7089,
+    "roc_auc": 0.9732,
+    "brier_score": 0.0454,
+    "log_loss": 0.1432,
+    "confusion_matrix": {
+      "tp": 28,
+      "fp": 11,
+      "tn": 273,
+      "fn": 12
     },
     "threshold": 0.5
-  }
+  },
+  "model_comparison": {
+    "folds": 5,
+    "grouping": "by motor (no motor in two folds)",
+    "selection_rule": "lowest OOF expected cost at cost-tuned threshold; ties by F1 then Brier score",
+    "cost_matrix": {
+      "true_positive_eur": 950.0,
+      "false_positive_eur": 950.0,
+      "false_negative_eur": 20000.0,
+      "true_negative_eur": 0.0,
+      "note": "Illustrative assumptions for threshold selection; replace with site-specific downtime/inspection costs."
+    },
+    "candidates": {
+      "logistic_regression": {
+        "oof_metrics_at_chosen_threshold": {
+          "examples": 756,
+          "positive_rate": 0.0899,
+          "accuracy": 0.9537,
+          "precision": 0.6602,
+          "recall": 1.0,
+          "specificity": 0.9491,
+          "f1": 0.7953,
+          "roc_auc": 0.9757,
+          "brier_score": 0.0364,
+          "log_loss": 0.1141,
+          "confusion_matrix": {
+            "tp": 68,
+            "fp": 35,
+            "tn": 653,
+            "fn": 0
+          },
+          "threshold": 0.17
+        },
+        "oof_metrics_at_0_5": {
+          "examples": 756,
+          "positive_rate": 0.0899,
+          "accuracy": 0.9458,
+          "precision": 0.6753,
+          "recall": 0.7647,
+          "specificity": 0.9637,
+          "f1": 0.7172,
+          "roc_auc": 0.9757,
+          "brier_score": 0.0364,
+          "log_loss": 0.1141,
+          "confusion_matrix": {
+            "tp": 52,
+            "fp": 25,
+            "tn": 663,
+            "fn": 16
+          },
+          "threshold": 0.5
+        },
+        "roc_auc": 0.9757,
+        "chosen_threshold": 0.17,
+        "expected_cost_eur": 97850.0,
+        "cost_per_window_eur": 129.43,
+        "calibration_before_platt": {
+          "bins": [
+            {
+              "bin": "0.0-0.1",
+              "count": 644,
+              "mean_predicted": 0.0179,
+              "observed_rate": 0.0,
+              "gap": 0.0179
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 3,
+              "mean_predicted": 0.1421,
+              "observed_rate": 0.0,
+              "gap": 0.1421
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 5,
+              "mean_predicted": 0.255,
+              "observed_rate": 0.0,
+              "gap": 0.255
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 1,
+              "mean_predicted": 0.3683,
+              "observed_rate": 0.0,
+              "gap": 0.3683
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 7,
+              "mean_predicted": 0.441,
+              "observed_rate": 0.5714,
+              "gap": 0.1305
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 0,
+              "mean_predicted": null,
+              "observed_rate": null,
+              "gap": null
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 8,
+              "mean_predicted": 0.6526,
+              "observed_rate": 0.5,
+              "gap": 0.1526
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 12,
+              "mean_predicted": 0.7516,
+              "observed_rate": 0.75,
+              "gap": 0.0016
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 29,
+              "mean_predicted": 0.8547,
+              "observed_rate": 0.6897,
+              "gap": 0.165
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 47,
+              "mean_predicted": 0.9683,
+              "observed_rate": 0.6596,
+              "gap": 0.3087
+            }
+          ],
+          "expected_calibration_error": 0.0463,
+          "max_calibration_error": 0.3683,
+          "brier_score": 0.0385,
+          "log_loss": 0.1482,
+          "examples": 756,
+          "mean_predicted": 0.1339,
+          "observed_positive_rate": 0.0899
+        },
+        "calibration_after_platt": {
+          "bins": [
+            {
+              "bin": "0.0-0.1",
+              "count": 649,
+              "mean_predicted": 0.011,
+              "observed_rate": 0.0,
+              "gap": 0.011
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 7,
+              "mean_predicted": 0.1591,
+              "observed_rate": 0.1429,
+              "gap": 0.0163
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 4,
+              "mean_predicted": 0.2161,
+              "observed_rate": 0.75,
+              "gap": 0.5339
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 8,
+              "mean_predicted": 0.349,
+              "observed_rate": 0.5,
+              "gap": 0.151
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 11,
+              "mean_predicted": 0.4404,
+              "observed_rate": 0.7273,
+              "gap": 0.2869
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 19,
+              "mean_predicted": 0.5481,
+              "observed_rate": 0.7368,
+              "gap": 0.1887
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 14,
+              "mean_predicted": 0.6548,
+              "observed_rate": 0.5714,
+              "gap": 0.0834
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 10,
+              "mean_predicted": 0.7611,
+              "observed_rate": 0.6,
+              "gap": 0.1611
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 11,
+              "mean_predicted": 0.8581,
+              "observed_rate": 0.8182,
+              "gap": 0.0399
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 23,
+              "mean_predicted": 0.9252,
+              "observed_rate": 0.6522,
+              "gap": 0.2731
+            }
+          ],
+          "expected_calibration_error": 0.0355,
+          "max_calibration_error": 0.5339,
+          "brier_score": 0.0364,
+          "log_loss": 0.1141,
+          "examples": 756,
+          "mean_predicted": 0.0987,
+          "observed_positive_rate": 0.0899
+        },
+        "platt": {
+          "a": 0.8432,
+          "b": -1.1594,
+          "fitted_on": "grouped out-of-fold predictions (training split only)"
+        }
+      },
+      "bagged_trees_random_forest_style": {
+        "oof_metrics_at_chosen_threshold": {
+          "examples": 756,
+          "positive_rate": 0.0899,
+          "accuracy": 0.9524,
+          "precision": 0.6538,
+          "recall": 1.0,
+          "specificity": 0.9477,
+          "f1": 0.7907,
+          "roc_auc": 0.9885,
+          "brier_score": 0.0248,
+          "log_loss": 0.0752,
+          "confusion_matrix": {
+            "tp": 68,
+            "fp": 36,
+            "tn": 652,
+            "fn": 0
+          },
+          "threshold": 0.17
+        },
+        "oof_metrics_at_0_5": {
+          "examples": 756,
+          "positive_rate": 0.0899,
+          "accuracy": 0.9643,
+          "precision": 0.7887,
+          "recall": 0.8235,
+          "specificity": 0.9782,
+          "f1": 0.8058,
+          "roc_auc": 0.9885,
+          "brier_score": 0.0248,
+          "log_loss": 0.0752,
+          "confusion_matrix": {
+            "tp": 56,
+            "fp": 15,
+            "tn": 673,
+            "fn": 12
+          },
+          "threshold": 0.5
+        },
+        "roc_auc": 0.9885,
+        "chosen_threshold": 0.17,
+        "expected_cost_eur": 98800.0,
+        "cost_per_window_eur": 130.69,
+        "calibration_before_platt": {
+          "bins": [
+            {
+              "bin": "0.0-0.1",
+              "count": 647,
+              "mean_predicted": 0.0047,
+              "observed_rate": 0.0,
+              "gap": 0.0047
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 2,
+              "mean_predicted": 0.1577,
+              "observed_rate": 0.0,
+              "gap": 0.1577
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 5,
+              "mean_predicted": 0.2526,
+              "observed_rate": 0.2,
+              "gap": 0.0526
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 11,
+              "mean_predicted": 0.3466,
+              "observed_rate": 0.4545,
+              "gap": 0.1079
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 16,
+              "mean_predicted": 0.4653,
+              "observed_rate": 0.3125,
+              "gap": 0.1528
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 18,
+              "mean_predicted": 0.5454,
+              "observed_rate": 0.4444,
+              "gap": 0.101
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 8,
+              "mean_predicted": 0.6436,
+              "observed_rate": 0.875,
+              "gap": 0.2314
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 14,
+              "mean_predicted": 0.7567,
+              "observed_rate": 0.7143,
+              "gap": 0.0424
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 34,
+              "mean_predicted": 0.8467,
+              "observed_rate": 0.9118,
+              "gap": 0.0651
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 1,
+              "mean_predicted": 0.9094,
+              "observed_rate": 1.0,
+              "gap": 0.0906
+            }
+          ],
+          "expected_calibration_error": 0.0183,
+          "max_calibration_error": 0.2314,
+          "brier_score": 0.0252,
+          "log_loss": 0.0795,
+          "examples": 756,
+          "mean_predicted": 0.0941,
+          "observed_positive_rate": 0.0899
+        },
+        "calibration_after_platt": {
+          "bins": [
+            {
+              "bin": "0.0-0.1",
+              "count": 649,
+              "mean_predicted": 0.0011,
+              "observed_rate": 0.0,
+              "gap": 0.0011
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 4,
+              "mean_predicted": 0.1588,
+              "observed_rate": 0.25,
+              "gap": 0.0912
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 9,
+              "mean_predicted": 0.2488,
+              "observed_rate": 0.4444,
+              "gap": 0.1956
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 6,
+              "mean_predicted": 0.3581,
+              "observed_rate": 0.3333,
+              "gap": 0.0247
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 17,
+              "mean_predicted": 0.4455,
+              "observed_rate": 0.2941,
+              "gap": 0.1514
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 13,
+              "mean_predicted": 0.5409,
+              "observed_rate": 0.4615,
+              "gap": 0.0794
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 7,
+              "mean_predicted": 0.6421,
+              "observed_rate": 0.8571,
+              "gap": 0.215
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 7,
+              "mean_predicted": 0.7634,
+              "observed_rate": 0.8571,
+              "gap": 0.0938
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 27,
+              "mean_predicted": 0.8587,
+              "observed_rate": 0.8148,
+              "gap": 0.0439
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 17,
+              "mean_predicted": 0.9267,
+              "observed_rate": 0.9412,
+              "gap": 0.0144
+            }
+          ],
+          "expected_calibration_error": 0.0135,
+          "max_calibration_error": 0.215,
+          "brier_score": 0.0248,
+          "log_loss": 0.0752,
+          "examples": 756,
+          "mean_predicted": 0.0914,
+          "observed_positive_rate": 0.0899
+        },
+        "platt": {
+          "a": 1.3629,
+          "b": -0.1166,
+          "fitted_on": "grouped out-of-fold predictions (training split only)"
+        }
+      },
+      "gradient_boosting_stumps": {
+        "oof_metrics_at_chosen_threshold": {
+          "examples": 756,
+          "positive_rate": 0.0899,
+          "accuracy": 0.9511,
+          "precision": 0.6476,
+          "recall": 1.0,
+          "specificity": 0.9462,
+          "f1": 0.7861,
+          "roc_auc": 0.9852,
+          "brier_score": 0.0299,
+          "log_loss": 0.0913,
+          "confusion_matrix": {
+            "tp": 68,
+            "fp": 37,
+            "tn": 651,
+            "fn": 0
+          },
+          "threshold": 0.04
+        },
+        "oof_metrics_at_0_5": {
+          "examples": 756,
+          "positive_rate": 0.0899,
+          "accuracy": 0.9524,
+          "precision": 0.7222,
+          "recall": 0.7647,
+          "specificity": 0.9709,
+          "f1": 0.7429,
+          "roc_auc": 0.9852,
+          "brier_score": 0.0299,
+          "log_loss": 0.0913,
+          "confusion_matrix": {
+            "tp": 52,
+            "fp": 20,
+            "tn": 668,
+            "fn": 16
+          },
+          "threshold": 0.5
+        },
+        "roc_auc": 0.9852,
+        "chosen_threshold": 0.04,
+        "expected_cost_eur": 99750.0,
+        "cost_per_window_eur": 131.94,
+        "calibration_before_platt": {
+          "bins": [
+            {
+              "bin": "0.0-0.1",
+              "count": 656,
+              "mean_predicted": 0.0041,
+              "observed_rate": 0.0046,
+              "gap": 0.0005
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 4,
+              "mean_predicted": 0.1452,
+              "observed_rate": 0.5,
+              "gap": 0.3548
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 4,
+              "mean_predicted": 0.2518,
+              "observed_rate": 0.25,
+              "gap": 0.0018
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 11,
+              "mean_predicted": 0.3382,
+              "observed_rate": 0.5455,
+              "gap": 0.2072
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 7,
+              "mean_predicted": 0.4375,
+              "observed_rate": 0.4286,
+              "gap": 0.0089
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 10,
+              "mean_predicted": 0.556,
+              "observed_rate": 0.5,
+              "gap": 0.056
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 13,
+              "mean_predicted": 0.6581,
+              "observed_rate": 0.3846,
+              "gap": 0.2735
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 5,
+              "mean_predicted": 0.7363,
+              "observed_rate": 0.6,
+              "gap": 0.1363
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 23,
+              "mean_predicted": 0.858,
+              "observed_rate": 0.7826,
+              "gap": 0.0754
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 23,
+              "mean_predicted": 0.9317,
+              "observed_rate": 0.9565,
+              "gap": 0.0248
+            }
+          ],
+          "expected_calibration_error": 0.0148,
+          "max_calibration_error": 0.3548,
+          "brier_score": 0.0302,
+          "log_loss": 0.0915,
+          "examples": 756,
+          "mean_predicted": 0.0926,
+          "observed_positive_rate": 0.0899
+        },
+        "calibration_after_platt": {
+          "bins": [
+            {
+              "bin": "0.0-0.1",
+              "count": 655,
+              "mean_predicted": 0.0045,
+              "observed_rate": 0.0031,
+              "gap": 0.0014
+            },
+            {
+              "bin": "0.1-0.2",
+              "count": 6,
+              "mean_predicted": 0.1455,
+              "observed_rate": 0.6667,
+              "gap": 0.5212
+            },
+            {
+              "bin": "0.2-0.3",
+              "count": 4,
+              "mean_predicted": 0.2693,
+              "observed_rate": 0.0,
+              "gap": 0.2693
+            },
+            {
+              "bin": "0.3-0.4",
+              "count": 11,
+              "mean_predicted": 0.3342,
+              "observed_rate": 0.5455,
+              "gap": 0.2112
+            },
+            {
+              "bin": "0.4-0.5",
+              "count": 8,
+              "mean_predicted": 0.4384,
+              "observed_rate": 0.5,
+              "gap": 0.0616
+            },
+            {
+              "bin": "0.5-0.6",
+              "count": 9,
+              "mean_predicted": 0.5493,
+              "observed_rate": 0.4444,
+              "gap": 0.1048
+            },
+            {
+              "bin": "0.6-0.7",
+              "count": 15,
+              "mean_predicted": 0.65,
+              "observed_rate": 0.4,
+              "gap": 0.25
+            },
+            {
+              "bin": "0.7-0.8",
+              "count": 7,
+              "mean_predicted": 0.7727,
+              "observed_rate": 0.8571,
+              "gap": 0.0844
+            },
+            {
+              "bin": "0.8-0.9",
+              "count": 23,
+              "mean_predicted": 0.861,
+              "observed_rate": 0.8261,
+              "gap": 0.0349
+            },
+            {
+              "bin": "0.9-1.0",
+              "count": 18,
+              "mean_predicted": 0.926,
+              "observed_rate": 0.9444,
+              "gap": 0.0185
+            }
+          ],
+          "expected_calibration_error": 0.019,
+          "max_calibration_error": 0.5212,
+          "brier_score": 0.0299,
+          "log_loss": 0.0913,
+          "examples": 756,
+          "mean_predicted": 0.0908,
+          "observed_positive_rate": 0.0899
+        },
+        "platt": {
+          "a": 0.9606,
+          "b": -0.0837,
+          "fitted_on": "grouped out-of-fold predictions (training split only)"
+        }
+      }
+    },
+    "selected_model": "logistic_regression"
+  },
+  "threshold_tuning": {
+    "chosen_threshold": 0.17,
+    "chosen": {
+      "threshold": 0.17,
+      "total_cost_eur": 97850.0,
+      "cost_per_window_eur": 129.43,
+      "precision": 0.6602,
+      "recall": 1.0,
+      "f1": 0.7953,
+      "confusion_matrix": {
+        "tp": 68,
+        "fp": 35,
+        "tn": 653,
+        "fn": 0
+      }
+    },
+    "at_threshold_0_5": {
+      "threshold": 0.5,
+      "total_cost_eur": 393150.0,
+      "cost_per_window_eur": 520.04,
+      "precision": 0.6753,
+      "recall": 0.7647,
+      "f1": 0.7172,
+      "confusion_matrix": {
+        "tp": 52,
+        "fp": 25,
+        "tn": 663,
+        "fn": 16
+      }
+    },
+    "cost_saving_vs_0_5_eur": 295300.0,
+    "curve_sample": [
+      {
+        "threshold": 0.1,
+        "total_cost_eur": 101650.0,
+        "cost_per_window_eur": 134.46,
+        "precision": 0.6355,
+        "recall": 1.0,
+        "f1": 0.7771,
+        "confusion_matrix": {
+          "tp": 68,
+          "fp": 39,
+          "tn": 649,
+          "fn": 0
+        }
+      },
+      {
+        "threshold": 0.2,
+        "total_cost_eur": 115000.0,
+        "cost_per_window_eur": 152.12,
+        "precision": 0.67,
+        "recall": 0.9853,
+        "f1": 0.7976,
+        "confusion_matrix": {
+          "tp": 67,
+          "fp": 33,
+          "tn": 655,
+          "fn": 1
+        }
+      },
+      {
+        "threshold": 0.3,
+        "total_cost_eur": 171200.0,
+        "cost_per_window_eur": 226.46,
+        "precision": 0.6667,
+        "recall": 0.9412,
+        "f1": 0.7805,
+        "confusion_matrix": {
+          "tp": 64,
+          "fp": 32,
+          "tn": 656,
+          "fn": 4
+        }
+      },
+      {
+        "threshold": 0.4,
+        "total_cost_eur": 243600.0,
+        "cost_per_window_eur": 322.22,
+        "precision": 0.6818,
+        "recall": 0.8824,
+        "f1": 0.7692,
+        "confusion_matrix": {
+          "tp": 60,
+          "fp": 28,
+          "tn": 660,
+          "fn": 8
+        }
+      },
+      {
+        "threshold": 0.5,
+        "total_cost_eur": 393150.0,
+        "cost_per_window_eur": 520.04,
+        "precision": 0.6753,
+        "recall": 0.7647,
+        "f1": 0.7172,
+        "confusion_matrix": {
+          "tp": 52,
+          "fp": 25,
+          "tn": 663,
+          "fn": 16
+        }
+      },
+      {
+        "threshold": 0.6,
+        "total_cost_eur": 655100.0,
+        "cost_per_window_eur": 866.53,
+        "precision": 0.6552,
+        "recall": 0.5588,
+        "f1": 0.6032,
+        "confusion_matrix": {
+          "tp": 38,
+          "fp": 20,
+          "tn": 668,
+          "fn": 30
+        }
+      },
+      {
+        "threshold": 0.7,
+        "total_cost_eur": 801800.0,
+        "cost_per_window_eur": 1060.58,
+        "precision": 0.6818,
+        "recall": 0.4412,
+        "f1": 0.5357,
+        "confusion_matrix": {
+          "tp": 30,
+          "fp": 14,
+          "tn": 674,
+          "fn": 38
+        }
+      },
+      {
+        "threshold": 0.8,
+        "total_cost_eur": 912300.0,
+        "cost_per_window_eur": 1206.75,
+        "precision": 0.7059,
+        "recall": 0.3529,
+        "f1": 0.4706,
+        "confusion_matrix": {
+          "tp": 24,
+          "fp": 10,
+          "tn": 678,
+          "fn": 44
+        }
+      },
+      {
+        "threshold": 0.9,
+        "total_cost_eur": 1081850.0,
+        "cost_per_window_eur": 1431.02,
+        "precision": 0.6522,
+        "recall": 0.2206,
+        "f1": 0.3297,
+        "confusion_matrix": {
+          "tp": 15,
+          "fp": 8,
+          "tn": 680,
+          "fn": 53
+        }
+      }
+    ],
+    "cost_matrix": {
+      "true_positive_eur": 950.0,
+      "false_positive_eur": 950.0,
+      "false_negative_eur": 20000.0,
+      "true_negative_eur": 0.0,
+      "note": "Illustrative assumptions for threshold selection; replace with site-specific downtime/inspection costs."
+    },
+    "tuned_on": "calibrated grouped out-of-fold predictions (training split only)",
+    "sensitivity_to_false_negative_cost": [
+      {
+        "false_negative_cost_eur": 6400.0,
+        "chosen_threshold": 0.17,
+        "recall": 1.0,
+        "precision": 0.6602,
+        "total_cost_eur": 97850.0
+      },
+      {
+        "false_negative_cost_eur": 20000.0,
+        "chosen_threshold": 0.17,
+        "recall": 1.0,
+        "precision": 0.6602,
+        "total_cost_eur": 97850.0
+      },
+      {
+        "false_negative_cost_eur": 50000.0,
+        "chosen_threshold": 0.17,
+        "recall": 1.0,
+        "precision": 0.6602,
+        "total_cost_eur": 97850.0
+      }
+    ]
+  },
+  "calibration": {
+    "method": "Platt scaling fitted on grouped out-of-fold predictions",
+    "oof_before_platt": {
+      "bins": [
+        {
+          "bin": "0.0-0.1",
+          "count": 644,
+          "mean_predicted": 0.0179,
+          "observed_rate": 0.0,
+          "gap": 0.0179
+        },
+        {
+          "bin": "0.1-0.2",
+          "count": 3,
+          "mean_predicted": 0.1421,
+          "observed_rate": 0.0,
+          "gap": 0.1421
+        },
+        {
+          "bin": "0.2-0.3",
+          "count": 5,
+          "mean_predicted": 0.255,
+          "observed_rate": 0.0,
+          "gap": 0.255
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 1,
+          "mean_predicted": 0.3683,
+          "observed_rate": 0.0,
+          "gap": 0.3683
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 7,
+          "mean_predicted": 0.441,
+          "observed_rate": 0.5714,
+          "gap": 0.1305
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 0,
+          "mean_predicted": null,
+          "observed_rate": null,
+          "gap": null
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 8,
+          "mean_predicted": 0.6526,
+          "observed_rate": 0.5,
+          "gap": 0.1526
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 12,
+          "mean_predicted": 0.7516,
+          "observed_rate": 0.75,
+          "gap": 0.0016
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 29,
+          "mean_predicted": 0.8547,
+          "observed_rate": 0.6897,
+          "gap": 0.165
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 47,
+          "mean_predicted": 0.9683,
+          "observed_rate": 0.6596,
+          "gap": 0.3087
+        }
+      ],
+      "expected_calibration_error": 0.0463,
+      "max_calibration_error": 0.3683,
+      "brier_score": 0.0385,
+      "log_loss": 0.1482,
+      "examples": 756,
+      "mean_predicted": 0.1339,
+      "observed_positive_rate": 0.0899
+    },
+    "oof_after_platt": {
+      "bins": [
+        {
+          "bin": "0.0-0.1",
+          "count": 649,
+          "mean_predicted": 0.011,
+          "observed_rate": 0.0,
+          "gap": 0.011
+        },
+        {
+          "bin": "0.1-0.2",
+          "count": 7,
+          "mean_predicted": 0.1591,
+          "observed_rate": 0.1429,
+          "gap": 0.0163
+        },
+        {
+          "bin": "0.2-0.3",
+          "count": 4,
+          "mean_predicted": 0.2161,
+          "observed_rate": 0.75,
+          "gap": 0.5339
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 8,
+          "mean_predicted": 0.349,
+          "observed_rate": 0.5,
+          "gap": 0.151
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 11,
+          "mean_predicted": 0.4404,
+          "observed_rate": 0.7273,
+          "gap": 0.2869
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 19,
+          "mean_predicted": 0.5481,
+          "observed_rate": 0.7368,
+          "gap": 0.1887
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 14,
+          "mean_predicted": 0.6548,
+          "observed_rate": 0.5714,
+          "gap": 0.0834
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 10,
+          "mean_predicted": 0.7611,
+          "observed_rate": 0.6,
+          "gap": 0.1611
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 11,
+          "mean_predicted": 0.8581,
+          "observed_rate": 0.8182,
+          "gap": 0.0399
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 23,
+          "mean_predicted": 0.9252,
+          "observed_rate": 0.6522,
+          "gap": 0.2731
+        }
+      ],
+      "expected_calibration_error": 0.0355,
+      "max_calibration_error": 0.5339,
+      "brier_score": 0.0364,
+      "log_loss": 0.1141,
+      "examples": 756,
+      "mean_predicted": 0.0987,
+      "observed_positive_rate": 0.0899
+    },
+    "oof_after_platt_note": "Platt parameters were fitted on these OOF predictions, so this row is optimistic; the test row is the honest check.",
+    "test": {
+      "bins": [
+        {
+          "bin": "0.0-0.1",
+          "count": 264,
+          "mean_predicted": 0.0109,
+          "observed_rate": 0.0076,
+          "gap": 0.0033
+        },
+        {
+          "bin": "0.1-0.2",
+          "count": 4,
+          "mean_predicted": 0.1593,
+          "observed_rate": 0.25,
+          "gap": 0.0907
+        },
+        {
+          "bin": "0.2-0.3",
+          "count": 5,
+          "mean_predicted": 0.2507,
+          "observed_rate": 0.4,
+          "gap": 0.1493
+        },
+        {
+          "bin": "0.3-0.4",
+          "count": 5,
+          "mean_predicted": 0.3506,
+          "observed_rate": 0.4,
+          "gap": 0.0494
+        },
+        {
+          "bin": "0.4-0.5",
+          "count": 7,
+          "mean_predicted": 0.4555,
+          "observed_rate": 0.7143,
+          "gap": 0.2588
+        },
+        {
+          "bin": "0.5-0.6",
+          "count": 7,
+          "mean_predicted": 0.5536,
+          "observed_rate": 0.4286,
+          "gap": 0.125
+        },
+        {
+          "bin": "0.6-0.7",
+          "count": 8,
+          "mean_predicted": 0.6636,
+          "observed_rate": 1.0,
+          "gap": 0.3364
+        },
+        {
+          "bin": "0.7-0.8",
+          "count": 5,
+          "mean_predicted": 0.7559,
+          "observed_rate": 0.4,
+          "gap": 0.3559
+        },
+        {
+          "bin": "0.8-0.9",
+          "count": 10,
+          "mean_predicted": 0.8559,
+          "observed_rate": 0.7,
+          "gap": 0.1559
+        },
+        {
+          "bin": "0.9-1.0",
+          "count": 9,
+          "mean_predicted": 0.9316,
+          "observed_rate": 0.8889,
+          "gap": 0.0427
+        }
+      ],
+      "expected_calibration_error": 0.035,
+      "max_calibration_error": 0.3559,
+      "brier_score": 0.0454,
+      "log_loss": 0.1432,
+      "examples": 324,
+      "mean_predicted": 0.1223,
+      "observed_positive_rate": 0.1235
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "vibration_slope_per_hour",
+      "importance": 0.2992,
+      "weight": 0.9141
+    },
+    {
+      "feature": "vibration_std",
+      "importance": 0.2413,
+      "weight": 0.7372
+    },
+    {
+      "feature": "temperature_slope_per_hour",
+      "importance": 0.1788,
+      "weight": 0.5462
+    },
+    {
+      "feature": "current_slope_per_hour",
+      "importance": 0.0917,
+      "weight": 0.2801
+    },
+    {
+      "feature": "vibration_mean",
+      "importance": 0.089,
+      "weight": -0.2719
+    },
+    {
+      "feature": "vibration_temperature_ratio",
+      "importance": 0.0587,
+      "weight": 0.1792
+    },
+    {
+      "feature": "temperature_mean",
+      "importance": 0.018,
+      "weight": -0.0549
+    },
+    {
+      "feature": "vibration_max",
+      "importance": 0.0118,
+      "weight": -0.036
+    },
+    {
+      "feature": "current_mean",
+      "importance": 0.0116,
+      "weight": -0.0353
+    }
+  ],
+  "permutation_importance": [
+    {
+      "feature": "vibration_slope_per_hour",
+      "auc_drop_mean": 0.022,
+      "auc_drop_std": 0.0045
+    },
+    {
+      "feature": "vibration_std",
+      "auc_drop_mean": 0.0079,
+      "auc_drop_std": 0.0038
+    },
+    {
+      "feature": "temperature_slope_per_hour",
+      "auc_drop_mean": 0.0064,
+      "auc_drop_std": 0.0021
+    },
+    {
+      "feature": "vibration_mean",
+      "auc_drop_mean": 0.0036,
+      "auc_drop_std": 0.0005
+    },
+    {
+      "feature": "temperature_mean",
+      "auc_drop_mean": 0.0005,
+      "auc_drop_std": 0.0002
+    },
+    {
+      "feature": "vibration_max",
+      "auc_drop_mean": 0.0002,
+      "auc_drop_std": 0.0001
+    },
+    {
+      "feature": "current_slope_per_hour",
+      "auc_drop_mean": 0.0001,
+      "auc_drop_std": 0.0008
+    },
+    {
+      "feature": "current_mean",
+      "auc_drop_mean": 0.0,
+      "auc_drop_std": 0.0001
+    },
+    {
+      "feature": "vibration_temperature_ratio",
+      "auc_drop_mean": -0.0011,
+      "auc_drop_std": 0.0009
+    }
+  ],
+  "permutation_importance_note": "AUC drop on held-out test; explanatory diagnostic only, not used for selection.",
+  "drift": {
+    "reference": "training split feature + predicted-probability distributions",
+    "held_out_test_window": {
+      "overall_alert_level": "significant",
+      "recommended_action": "investigate before trusting scores; consider retraining and recalibration on recent labelled outcomes",
+      "thresholds": {
+        "psi_moderate": 0.1,
+        "psi_significant": 0.25
+      },
+      "features": {
+        "vibration_mean": {
+          "psi": 0.1264,
+          "ks_statistic": 0.1601,
+          "ks_p_value": 1.5e-05,
+          "alert_level": "moderate",
+          "reference_mean": 2.418,
+          "live_mean": 2.4429,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "vibration_std": {
+          "psi": 0.0393,
+          "ks_statistic": 0.0476,
+          "ks_p_value": 0.672349,
+          "alert_level": "stable",
+          "reference_mean": 0.2073,
+          "live_mean": 0.2217,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "vibration_max": {
+          "psi": 0.1387,
+          "ks_statistic": 0.1609,
+          "ks_p_value": 1.3e-05,
+          "alert_level": "moderate",
+          "reference_mean": 2.8403,
+          "live_mean": 2.8712,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "vibration_slope_per_hour": {
+          "psi": 0.0404,
+          "ks_statistic": 0.0617,
+          "ks_p_value": 0.343101,
+          "alert_level": "stable",
+          "reference_mean": 0.5024,
+          "live_mean": 0.6557,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "temperature_mean": {
+          "psi": 0.6937,
+          "ks_statistic": 0.1512,
+          "ks_p_value": 5.2e-05,
+          "alert_level": "significant",
+          "reference_mean": 55.5184,
+          "live_mean": 56.2428,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "temperature_slope_per_hour": {
+          "psi": 0.0324,
+          "ks_statistic": 0.0595,
+          "ks_p_value": 0.387233,
+          "alert_level": "stable",
+          "reference_mean": 2.9252,
+          "live_mean": 3.605,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "current_mean": {
+          "psi": 0.1716,
+          "ks_statistic": 0.1221,
+          "ks_p_value": 0.002054,
+          "alert_level": "moderate",
+          "reference_mean": 8.397,
+          "live_mean": 8.4928,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "current_slope_per_hour": {
+          "psi": 0.0465,
+          "ks_statistic": 0.0675,
+          "ks_p_value": 0.244625,
+          "alert_level": "stable",
+          "reference_mean": 0.407,
+          "live_mean": 0.5302,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "vibration_temperature_ratio": {
+          "psi": 0.2554,
+          "ks_statistic": 0.1715,
+          "ks_p_value": 3e-06,
+          "alert_level": "significant",
+          "reference_mean": 0.043,
+          "live_mean": 0.0426,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "predicted_probability": {
+          "psi": 0.0506,
+          "ks_statistic": 0.0666,
+          "ks_p_value": 0.258249,
+          "alert_level": "stable",
+          "reference_mean": 0.096,
+          "live_mean": 0.1223,
+          "reference_count": 756,
+          "live_count": 324
+        }
+      }
+    },
+    "simulated_shifted_live_window": {
+      "overall_alert_level": "significant",
+      "recommended_action": "investigate before trusting scores; consider retraining and recalibration on recent labelled outcomes",
+      "thresholds": {
+        "psi_moderate": 0.1,
+        "psi_significant": 0.25
+      },
+      "features": {
+        "vibration_mean": {
+          "psi": 5.2294,
+          "ks_statistic": 0.7668,
+          "ks_p_value": 0.0,
+          "alert_level": "significant",
+          "reference_mean": 2.418,
+          "live_mean": 3.2979,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "vibration_std": {
+          "psi": 0.0393,
+          "ks_statistic": 0.0476,
+          "ks_p_value": 0.672349,
+          "alert_level": "stable",
+          "reference_mean": 0.2073,
+          "live_mean": 0.2217,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "vibration_max": {
+          "psi": 6.1394,
+          "ks_statistic": 0.7866,
+          "ks_p_value": 0.0,
+          "alert_level": "significant",
+          "reference_mean": 2.8403,
+          "live_mean": 3.8761,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "vibration_slope_per_hour": {
+          "psi": 0.0404,
+          "ks_statistic": 0.0617,
+          "ks_p_value": 0.343101,
+          "alert_level": "stable",
+          "reference_mean": 0.5024,
+          "live_mean": 0.6557,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "temperature_mean": {
+          "psi": 5.8608,
+          "ks_statistic": 0.7394,
+          "ks_p_value": 0.0,
+          "alert_level": "significant",
+          "reference_mean": 55.5184,
+          "live_mean": 62.2428,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "temperature_slope_per_hour": {
+          "psi": 0.0324,
+          "ks_statistic": 0.0595,
+          "ks_p_value": 0.387233,
+          "alert_level": "stable",
+          "reference_mean": 2.9252,
+          "live_mean": 3.605,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "current_mean": {
+          "psi": 3.7747,
+          "ks_statistic": 0.5229,
+          "ks_p_value": 0.0,
+          "alert_level": "significant",
+          "reference_mean": 8.397,
+          "live_mean": 9.342,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "current_slope_per_hour": {
+          "psi": 0.0465,
+          "ks_statistic": 0.0675,
+          "ks_p_value": 0.244625,
+          "alert_level": "stable",
+          "reference_mean": 0.407,
+          "live_mean": 0.5302,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "vibration_temperature_ratio": {
+          "psi": 0.2554,
+          "ks_statistic": 0.1715,
+          "ks_p_value": 3e-06,
+          "alert_level": "significant",
+          "reference_mean": 0.043,
+          "live_mean": 0.0426,
+          "reference_count": 756,
+          "live_count": 324
+        },
+        "predicted_probability": {
+          "psi": 0.7551,
+          "ks_statistic": 0.3347,
+          "ks_p_value": 0.0,
+          "alert_level": "significant",
+          "reference_mean": 0.096,
+          "live_mean": 0.1016,
+          "reference_count": 756,
+          "live_count": 324
+        }
+      }
+    },
+    "simulated_shift_note": "Vibration x1.35, temperature +6C, current x1.10 applied to test windows to exercise the monitors; simulated, not observed drift.",
+    "interpretation_note": "Even the unshifted held-out window can trigger a significant PSI on a narrow-distribution feature (temperature_mean) because test motors have different baselines; PSI is sensitive with small fleets. Treat alerts as investigate-first, never auto-retrain."
+  },
+  "data_quality": {
+    "train_examples": {
+      "status": "pass",
+      "examples_checked": 756,
+      "features": [
+        "vibration_mean",
+        "vibration_std",
+        "vibration_max",
+        "vibration_slope_per_hour",
+        "temperature_mean",
+        "temperature_slope_per_hour",
+        "current_mean",
+        "current_slope_per_hour",
+        "vibration_temperature_ratio"
+      ],
+      "issues": []
+    },
+    "test_examples": {
+      "status": "pass",
+      "examples_checked": 324,
+      "features": [
+        "vibration_mean",
+        "vibration_std",
+        "vibration_max",
+        "vibration_slope_per_hour",
+        "temperature_mean",
+        "temperature_slope_per_hour",
+        "current_mean",
+        "current_slope_per_hour",
+        "vibration_temperature_ratio"
+      ],
+      "issues": []
+    },
+    "fleet_reading_windows": {
+      "motors_checked": 90,
+      "pass": 90,
+      "warn": 0,
+      "fail": 0
+    }
+  },
+  "selection_note": "Selection margin is small: expected OOF cost EUR 97,850 vs EUR 98,800 for the runner-up (about one false alarm). The tree ensembles rank better (higher ROC AUC, lower Brier); the stated cost rule selects logistic_regression, which is also the most interpretable candidate. With more data this choice should be revisited."
 }

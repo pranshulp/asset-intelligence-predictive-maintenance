@@ -1,0 +1,132 @@
+{
+  "registry_format_version": 1,
+  "model_name": "asset-intelligence-predictive-maintenance",
+  "model_version": "2.0.0",
+  "model_type": "platt_calibrated_logistic_regression",
+  "base_model_type": "logistic_regression",
+  "status": "candidate_local_demo_not_production_approved",
+  "created_at_utc": "2026-12-29T19:48:04Z",
+  "artifact": "artifacts/model.json",
+  "metrics_artifact": "artifacts/metrics.json",
+  "training": {
+    "data": "reproducible synthetic conveyor-motor fleet",
+    "data_honesty": "Synthetic data only; metrics do not describe real-world equipment performance.",
+    "seed": 42,
+    "split": "by motor (no motor appears in both train and test)",
+    "cross_validation": "grouped 5-fold by motor on the training split (out-of-fold predictions)",
+    "train_examples": 756,
+    "test_examples": 324,
+    "prediction_target": "failure within the next 45 minutes",
+    "window_minutes": 30,
+    "features": [
+      "vibration_mean",
+      "vibration_std",
+      "vibration_max",
+      "vibration_slope_per_hour",
+      "temperature_mean",
+      "temperature_slope_per_hour",
+      "current_mean",
+      "current_slope_per_hour",
+      "vibration_temperature_ratio"
+    ]
+  },
+  "selection": {
+    "rule": "lowest OOF expected cost at cost-tuned threshold; ties by F1 then Brier score",
+    "candidates_compared": [
+      "logistic_regression",
+      "bagged_trees_random_forest_style",
+      "gradient_boosting_stumps"
+    ],
+    "selected_model": "logistic_regression",
+    "oof_expected_cost_eur": 97850.0
+  },
+  "decision_threshold": 0.17,
+  "cost_matrix": {
+    "true_positive_eur": 950.0,
+    "false_positive_eur": 950.0,
+    "false_negative_eur": 20000.0,
+    "true_negative_eur": 0.0,
+    "note": "Illustrative assumptions for threshold selection; replace with site-specific downtime/inspection costs."
+  },
+  "calibration": {
+    "method": "Platt scaling fitted on grouped out-of-fold predictions",
+    "platt": {
+      "a": 0.8432,
+      "b": -1.1594,
+      "fitted_on": "grouped out-of-fold predictions (training split only)"
+    },
+    "test_expected_calibration_error": 0.035,
+    "test_brier_score": 0.0454
+  },
+  "metrics": {
+    "oof_at_chosen_threshold": {
+      "examples": 756,
+      "positive_rate": 0.0899,
+      "accuracy": 0.9537,
+      "precision": 0.6602,
+      "recall": 1.0,
+      "specificity": 0.9491,
+      "f1": 0.7953,
+      "roc_auc": 0.9757,
+      "brier_score": 0.0364,
+      "log_loss": 0.1141,
+      "confusion_matrix": {
+        "tp": 68,
+        "fp": 35,
+        "tn": 653,
+        "fn": 0
+      },
+      "threshold": 0.17
+    },
+    "test_at_chosen_threshold": {
+      "examples": 324,
+      "motors": 27,
+      "positive_rate": 0.1235,
+      "accuracy": 0.9321,
+      "precision": 0.6552,
+      "recall": 0.95,
+      "specificity": 0.9296,
+      "f1": 0.7755,
+      "roc_auc": 0.9732,
+      "brier_score": 0.0454,
+      "log_loss": 0.1432,
+      "confusion_matrix": {
+        "tp": 38,
+        "fp": 20,
+        "tn": 264,
+        "fn": 2
+      },
+      "threshold": 0.17
+    },
+    "test_at_0_5": {
+      "examples": 324,
+      "motors": 27,
+      "positive_rate": 0.1235,
+      "accuracy": 0.929,
+      "precision": 0.7179,
+      "recall": 0.7,
+      "specificity": 0.9613,
+      "f1": 0.7089,
+      "roc_auc": 0.9732,
+      "brier_score": 0.0454,
+      "log_loss": 0.1432,
+      "confusion_matrix": {
+        "tp": 28,
+        "fp": 11,
+        "tn": 273,
+        "fn": 12
+      },
+      "threshold": 0.5
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "dependencies": "standard library only"
+  },
+  "limitations": [
+    "Synthetic degradation is far cleaner than field sensor data.",
+    "Costs/thresholds are illustrative, not maintenance policy.",
+    "No CMMS/EAM, spare-parts or technician-feedback integration.",
+    "Not validated for safety-critical decisions; human approval gate is part of the design."
+  ]
+}
