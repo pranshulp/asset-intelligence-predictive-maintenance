@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "predictive-maintenance-mlops"
-version = "0.1.0"
-description = "Synthetic-data predictive maintenance demo with trained model, tickets and approval gate"
+version = "2.0.0"
+description = "Synthetic-data predictive maintenance: model comparison, calibration, cost-tuned threshold, drift/data-quality monitoring, streaming simulator, hardened API, Docker/Kubernetes manifests"
 requires-python = ">=3.11"
 dependencies = []
 

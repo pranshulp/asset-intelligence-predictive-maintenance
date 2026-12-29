@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: predictive-maintenance-config
+  labels:
+    app: predictive-maintenance
+data:
+  HOST: "0.0.0.0"
+  PORT: "8000"
+  LOG_LEVEL: "INFO"
+  APPROVAL_LIMIT_EUR: "5000"
+  MODEL_PATH: "/app/artifacts/model.json"
+  # Optional real-Kafka wiring (local simulator needs none of this):
+  # KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+  KAFKA_TOPIC: "motor-sensor-windows"
+  KAFKA_CONSUMER_GROUP: "predictive-maintenance-scoring"

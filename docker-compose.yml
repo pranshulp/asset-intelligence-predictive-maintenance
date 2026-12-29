@@ -1,0 +1,38 @@
+# Local deployment demo: API + (optional) Prometheus scraping it.
+# The model is trained on SYNTHETIC data; see docs/model-card.md.
+services:
+  api:
+    build: .
+    image: predictive-maintenance-mlops:2.0.0
+    ports:
+      - "8000:8000"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8000"
+      LOG_LEVEL: "INFO"
+      APPROVAL_LIMIT_EUR: "5000"
+      # API_KEY: "change-me"   # uncomment to enable X-API-Key auth
+      # KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"  # real-Kafka wiring (see docs/deployment.md)
+      # KAFKA_TOPIC: "motor-sensor-windows"
+      # KAFKA_CONSUMER_GROUP: "predictive-maintenance-scoring"
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+
+  # Optional: docker compose --profile monitoring up
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    profiles: ["monitoring"]
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - api
