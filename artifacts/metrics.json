@@ -1,0 +1,39 @@
+{
+  "dataset": "reproducible synthetic conveyor-motor fleet",
+  "seed": 42,
+  "split": "by motor (no motor appears in both train and test)",
+  "train": {
+    "examples": 756,
+    "motors": 63,
+    "positive_rate": 0.0899,
+    "accuracy": 0.959,
+    "precision": 0.6947,
+    "recall": 0.9706,
+    "f1": 0.8098,
+    "roc_auc": 0.9798,
+    "confusion_matrix": {
+      "tp": 66,
+      "fp": 29,
+      "tn": 659,
+      "fn": 2
+    },
+    "threshold": 0.5
+  },
+  "test": {
+    "examples": 324,
+    "motors": 27,
+    "positive_rate": 0.1235,
+    "accuracy": 0.9321,
+    "precision": 0.6667,
+    "recall": 0.9,
+    "f1": 0.766,
+    "roc_auc": 0.9732,
+    "confusion_matrix": {
+      "tp": 36,
+      "fp": 18,
+      "tn": 266,
+      "fn": 4
+    },
+    "threshold": 0.5
+  }
+}
